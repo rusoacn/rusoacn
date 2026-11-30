@@ -9,7 +9,7 @@ from xml.sax.saxutils import escape
 import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
-OWNER="rusoacn"
+OWNER="jsudjdbsu-ship-it"
 W,H=1000,585
 COLS,ROWS=47,34
 MONO="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', monospace"
@@ -19,7 +19,7 @@ PALETTES={
     "light":{"bg":"#f6f8fa","border":"#d9dee3","text":"#24292f","muted":"#65707b","label":"#59616b","line":"#d3d9df","accent":"#20252b","pixel":"#38414b"},
 }
 def api(path):
-    headers={"Accept":"application/vnd.github+json","User-Agent":"rusoacn-profile","X-GitHub-Api-Version":"2022-11-28"}
+    headers={"Accept":"application/vnd.github+json","User-Agent":"jsudjdbsu-ship-it-profile","X-GitHub-Api-Version":"2022-11-28"}
     if os.environ.get("GITHUB_TOKEN"):
         headers["Authorization"]="Bearer "+os.environ["GITHUB_TOKEN"]
     with urllib.request.urlopen(urllib.request.Request("https://api.github.com"+path,headers=headers),timeout=30) as f:
@@ -101,12 +101,12 @@ def render(mode,data,grid,mask):
         art.append(f'<text x="15" y="{27+y*15.2}" font-size="15.2" textLength="365" lengthAdjust="spacingAndGlyphs" xml:space="preserve">{spans}</text>')
     pieces=[
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="title desc">',
-        '<title id="title">rusoacn - terminal profile</title>',
+        '<title id="title">jsudjdbsu-ship-it - terminal profile</title>',
         '<desc id="desc">ASCII account avatar beside education, completed projects, competition results, independent work, ADsP certification, dated GitHub and AI usage statistics and a reported video view count.</desc>',
         f'<rect width="{W}" height="{H}" rx="15" fill="#161b22"/>' if mode=="dark" else f'<rect width="{W}" height="{H}" rx="15" fill="#f6f8fa"/>',
         f'<g font-family="{MONO}">',
         *art,
-        section(27,"rusoacn"),
+        section(27,OWNER),
         row(47,"Education","Hannam University"),
         row(66,"Major","Dept. of AI and Data Science"),
         row(85,"OS / IDE","Windows / VS Code"),
